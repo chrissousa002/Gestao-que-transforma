@@ -1,5 +1,5 @@
 
-Este é um mini projeto que auxiliar de MEIs a pequenos empresários na gestão de seus negócios através de uma tutoria especializada, aproximando o empresário ao tutor .
+Este é um mini projeto que visa auxiliar de MEIs a pequenos empresários na gestão de seus negócios através de uma tutoria especializada, aproximando o empresário ao tutor .
 
 # Gestão que Transforma
 
