@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão que Transforma — Protótipo navegável</title>
+<style>
+:root{--az:#0C3F96;--az2:#2F62C4;--bg:#F4F7FC;--ink:#14213D;--mut:#5A6B8C;--bd:#D7DFEE;--ok:#1C7C5C}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#E6ECF7;min-height:100vh;display:flex;gap:28px;align-items:center;justify-content:center;padding:16px}
+.panel{width:210px;display:none}
+.panel h2{font-size:15px;margin-bottom:4px}.panel p{font-size:12px;color:var(--mut);margin-bottom:10px}
+.nav-b{display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:4px;border:1px solid var(--bd);border-radius:8px;background:#fff;font-size:13px;cursor:pointer}
+.nav-b.on{background:var(--az);color:#fff;border-color:var(--az)}
+@media(min-width:820px){.panel{display:block}}
+.device{position:relative;width:390px;height:780px;max-width:100%;background:var(--bg);border-radius:30px;box-shadow:0 12px 40px #0C3F9640;overflow:hidden;border:6px solid #14213D}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:26px 20px 86px;overflow:auto}
+.scr.on{display:flex}
+h1{font-size:24px;line-height:1.2;margin-bottom:6px}h3{font-size:16px;margin-bottom:8px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px;line-height:1.4}
+.btn{display:block;width:100%;padding:14px;border:2px solid var(--az);border-radius:12px;background:var(--az);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.alt{background:#fff;color:var(--az)}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:100px;resize:none}
+.err{color:#B3261E;font-size:13px;min-height:18px;margin-top:8px}
+.back{background:none;border:0;color:var(--az);font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px;text-align:left;width:auto;padding:4px 0}
+.logo{width:64px;height:64px;border-radius:16px;background:var(--az);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding:14px;margin-bottom:18px}
+.logo i{width:9px;background:#fff;border-radius:2px}
+.hero{background:var(--az);color:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+.hero p{font-size:14px;opacity:.9;margin:4px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;text-align:left;width:100%;font:inherit;color:inherit}
+button.card{cursor:pointer}
+.card b{display:block;font-size:15px}.card span{font-size:12.5px;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.chip{flex:none;padding:7px 12px;border:1.5px solid var(--bd);border-radius:20px;background:#fff;font-size:13px;cursor:pointer}
+.chip.on{background:var(--az);color:#fff;border-color:var(--az)}
+.row{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--az2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.av.big{width:72px;height:72px;font-size:22px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:12px;background:#E3EBFA;color:var(--az);margin-top:6px}
+.tag.ok{background:#DDF3EA;color:var(--ok)}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.m{max-width:78%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.35;background:#fff;border:1px solid var(--bd)}
+.m.eu{align-self:flex-end;background:var(--az);color:#fff;border-color:var(--az)}
+.send{display:flex;gap:8px;margin-top:8px}.send .btn{width:auto;margin:0;padding:0 18px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:68px;background:#fff;border-top:1px solid var(--bd);display:flex}
+.tabs[hidden]{display:none}
+.tabs button{flex:1;border:0;background:none;font-size:12px;color:var(--mut);cursor:pointer;font-weight:600}
+.tabs button.on{color:var(--az);box-shadow:inset 0 3px 0 var(--az)}
+.ok-ic{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:30px auto 16px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<aside class="panel">
+  <h2>Telas do protótipo</h2>
+  <p>Clique para ir direto a uma tela ou use o app normalmente.</p>
+  <div id="nav"></div>
+</aside>
+
+<main class="device">
+  <section class="scr center" id="welcome" style="justify-content:center">
+    <div class="logo" style="margin:0 auto 18px"><i style="height:14px"></i><i style="height:22px"></i><i style="height:32px"></i></div>
+    <h1>Gestão que Transforma</h1>
+    <p class="sub">Pequenos negócios também têm grandes sonhos. Conte onde seu negócio trava e receba orientação de profissionais de Administração.</p>
+    <button class="btn" data-go="login">Entrar</button>
+    <button class="btn alt" data-go="cadastro">Criar conta</button>
+  </section>
+
+  <section class="scr" id="login">
+    <button class="back" data-go="welcome">← Voltar</button>
+    <h1>Acesse sua conta</h1><p class="sub">Entre para pedir ajuda com o seu negócio.</p>
+    <label for="le">E-mail</label><input id="le" type="email" placeholder="voce@exemplo.com">
+    <label for="ls">Senha</label><input id="ls" type="password" placeholder="Sua senha">
+    <div class="err" id="lerr"></div>
+    <button class="btn" id="blogin">Entrar</button>
+    <button class="btn alt" data-go="cadastro">Cadastrar meu negócio</button>
+  </section>
+
+  <section class="scr" id="cadastro">
+    <button class="back" data-go="login">← Voltar</button>
+    <h1>Cadastre seu negócio</h1><p class="sub">Leva menos de um minuto.</p>
+    <label for="cn">Seu nome</label><input id="cn" placeholder="Como podemos te chamar?">
+    <label for="cb">Nome do negócio</label><input id="cb" placeholder="Ex.: Padaria do Dirceu">
+    <label for="ce">E-mail</label><input id="ce" type="email" placeholder="voce@exemplo.com">
+    <label for="cs">Crie uma senha</label><input id="cs" type="password" placeholder="Mínimo 6 caracteres">
+    <div class="err" id="cerr"></div>
+    <button class="btn" id="bcad">Cadastrar</button>
+  </section>
+
+  <section class="scr" id="home">
+    <h1 id="ola">Olá!</h1><p class="sub">Como podemos ajudar seu negócio hoje?</p>
+    <div class="hero"><b style="font-size:17px">Conte seu desafio</b><p>Descreva o problema e receba orientação de um profissional.</p><button class="btn alt sm" data-go="form">Começar agora</button></div>
+    <h3>Áreas de apoio</h3><div class="grid" id="areas"></div>
+  </section>
+
+  <section class="scr" id="form">
+    <button class="back" data-go="home">← Voltar</button>
+    <h1>Conte seu desafio</h1><p class="sub">Preencha para receber a orientação certa.</p>
+    <label for="fn">Nome do seu negócio *</label><input id="fn" placeholder="Ex.: Padaria do Dirceu">
+    <label for="fa">Área de apoio *</label><select id="fa"></select>
+    <label for="fd">Descreva sua situação *</label><textarea id="fd" placeholder="Conte com suas palavras onde o negócio trava..."></textarea>
+    <div class="err" id="ferr"></div>
+    <button class="btn" id="bsend">Enviar desafio</button>
+  </section>
+
+  <section class="scr center" id="sent">
+    <div class="ok-ic">✓</div><h1>Desafio enviado!</h1>
+    <p class="sub">Em breve nossa equipe vai indicar o profissional mais adequado para ajudar você.</p>
+    <button class="btn" data-go="desafios">Ver meus desafios</button>
+    <button class="btn alt" data-go="home">Voltar para o início</button>
+  </section>
+
+  <section class="scr" id="profs">
+    <h1>Profissionais</h1><p class="sub">Escolha uma área para filtrar.</p>
+    <div class="chips" id="pchips"></div><div id="plist"></div>
+  </section>
+
+  <section class="scr" id="pro">
+    <button class="back" data-go="profs">← Voltar</button>
+    <div class="center" id="pdet"></div>
+  </section>
+
+  <section class="scr" id="chat" style="padding-bottom:20px">
+    <button class="back" data-go="pro">← <span id="cname">Conversa</span></button>
+    <div class="msgs" id="msgs"></div>
+    <div class="send"><input id="cin" placeholder="Digite sua mensagem..."><button class="btn" id="bmsg">Enviar</button></div>
+  </section>
+
+  <section class="scr" id="mats">
+    <h1>Orientações e materiais</h1><p class="sub">Conteúdos práticos para aplicar no seu negócio.</p>
+    <div class="chips" id="mchips"></div><div id="mlist"></div>
+  </section>
+
+  <section class="scr" id="desafios">
+    <h1>Meus desafios</h1><p class="sub">Acompanhe os pedidos que você enviou.</p>
+    <div id="dlist"></div>
+    <button class="btn alt" data-go="form">+ Novo desafio</button>
+  </section>
+
+  <nav class="tabs" hidden>
+    <button data-go="home">Início</button><button data-go="desafios">Meus desafios</button>
+    <button data-go="profs">Profissionais</button><button data-go="mats">Materiais</button>
+  </nav>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AREAS=[['Finanças','Organize seu dinheiro'],['Marketing','Divulgue seu negócio'],['Pessoas','Melhore sua equipe'],['Estratégia','Planeje o crescimento'],['Operações','Estoque e rotina'],['Atendimento','Conquiste clientes']];
+const PROS=[
+ {n:'Ana Clara Sousa',a:'Pessoas',e:'Gestão de Pessoas (RH)',nota:'4,9',s:'Ajuda a melhorar o clima da equipe, contratar e organizar a liderança em pequenas empresas.'},
+ {n:'Rafael Mendes',a:'Marketing',e:'Marketing e Vendas',nota:'4,8',s:'Ensina a divulgar produtos nas redes sociais e a atrair clientes com pouco investimento.'},
+ {n:'Beatriz Lima',a:'Operações',e:'Operações e Estoque',nota:'4,9',s:'Organiza a rotina da loja, o controle de estoque e o fluxo de pedidos.'},
+ {n:'Juliana Ferreira',a:'Finanças',e:'Finanças e Planejamento',nota:'4,8',s:'Separa o dinheiro do negócio do pessoal e monta fluxo de caixa simples.'}];
+const MATS=[['Controle de estoque em planilha simples','E-book','Operações'],['Gestão financeira para pequenos negócios','Curso','Finanças'],['Marketing digital na prática','Vídeo','Marketing'],['Como melhorar o atendimento ao cliente','Artigo','Atendimento'],['Primeiros passos para liderar uma equipe','Artigo','Pessoas']];
+let ds=[{t:'Problemas com vendas',a:'Marketing',s:'Em análise'},{t:'Organização financeira',a:'Finanças',s:'Em andamento'}];
+let fa='Todas',mt='Todos',pro=PROS[0],user='',chat=[],k=0;
+const SCREENS=[['welcome','Boas-vindas'],['login','Login'],['cadastro','Cadastro'],['home','Início'],['form','Conte seu desafio'],['sent','Desafio enviado'],['profs','Profissionais'],['pro','Perfil do profissional'],['chat','Conversa'],['mats','Orientações e materiais'],['desafios','Meus desafios']];
+const TABS=['home','desafios','profs','mats'];
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const chips=(el,list,cur,attr)=>el.innerHTML=list.map(x=>`<button class="chip ${x===cur?'on':''}" data-${attr}="${x}">${x}</button>`).join('');
+
+function go(id){
+  $$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));
+  $('.tabs').hidden=!TABS.includes(id);
+  $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $$('.nav-b').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  if(id==='home')$('#ola').textContent='Olá'+(user?', '+user:'')+'!';
+  if(id==='profs')rProfs();
+  if(id==='pro')rPro();
+  if(id==='chat')rChat();
+  if(id==='mats')rMats();
+  if(id==='desafios')rDes();
+}
+function rProfs(){
+  chips($('#pchips'),['Todas',...AREAS.map(a=>a[0])],fa,'pf');
+  $('#plist').innerHTML=PROS.filter(p=>fa==='Todas'||p.a===fa).map(p=>`<div class="card"><div class="row"><div class="av">${ini(p.n)}</div><div><b>${p.n}</b><span>${p.e} · ★ ${p.nota}</span></div></div><button class="btn sm" data-pro="${PROS.indexOf(p)}">Ver perfil</button></div>`).join('')||'<p class="sub">Nenhum profissional nesta área ainda.</p>';
+}
+function rPro(){
+  $('#pdet').innerHTML=`<div class="av big" style="margin:0 auto 10px">${ini(pro.n)}</div><h1>${pro.n}</h1><p class="sub">${pro.e} · ★ ${pro.nota}</p><div class="card"><b>Sobre</b><span>${pro.s}</span></div><span class="tag">${pro.a}</span><button class="btn" data-go="chat">Iniciar conversa</button>`;
+}
+function rChat(){
+  $('#cname').textContent=pro.n;
+  if(!chat.length)chat=[['pro','Olá! Sou '+pro.n.split(' ')[0]+'. Como posso ajudar seu negócio?']];
+  $('#msgs').innerHTML=chat.map(m=>`<div class="m ${m[0]==='eu'?'eu':''}">${esc(m[1])}</div>`).join('');
+  $('#msgs').scrollTop=1e5;
+}
+function rMats(){
+  chips($('#mchips'),['Todos','E-book','Curso','Vídeo','Artigo'],mt,'mt');
+  $('#mlist').innerHTML=MATS.filter(m=>mt==='Todos'||m[1]===mt).map(m=>`<div class="card"><b>${m[0]}</b><span>${m[1]} · ${m[2]}</span></div>`).join('');
+}
+function rDes(){
+  $('#dlist').innerHTML=ds.map(d=>`<div class="card"><b>${esc(d.t)}</b><span>${d.a}</span><br><span class="tag ${d.s==='Concluído'?'ok':''}">${d.s}</span></div>`).join('');
+}
+$('#nav').innerHTML=SCREENS.map((s,i)=>`<button class="nav-b" data-go="${s[0]}">${i+1} ${s[1]}</button>`).join('');
+$('#areas').innerHTML=AREAS.map(a=>`<button class="card" data-area="${a[0]}"><b>${a[0]}</b><span>${a[1]}</span></button>`).join('');
+$('#fa').innerHTML='<option value="">Selecione</option>'+AREAS.map(a=>`<option>${a[0]}</option>`).join('');
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-area],[data-pf],[data-mt],[data-pro]');if(!t)return;
+  const d=t.dataset;
+  if(d.area){fa=d.area;return go('profs')}
+  if(d.pf){fa=d.pf;return rProfs()}
+  if(d.mt){mt=d.mt;return rMats()}
+  if(d.pro!==undefined){pro=PROS[+d.pro];chat=[];return go('pro')}
+  go(d.go);
+});
+$('#blogin').onclick=()=>{
+  const e=$('#le').value.trim(),s=$('#ls').value;
+  if(!/^\S+@\S+\.\S+$/.test(e)||!s){$('#lerr').textContent='Informe um e-mail válido e a senha.';return}
+  $('#lerr').textContent='';user=user||e.split('@')[0];go('home');
+};
+$('#bcad').onclick=()=>{
+  const n=$('#cn').value.trim(),b=$('#cb').value.trim(),e=$('#ce').value.trim(),s=$('#cs').value;
+  if(!n||!b||!/^\S+@\S+\.\S+$/.test(e)||s.length<6){$('#cerr').textContent='Preencha todos os campos (senha com 6 ou mais caracteres).';return}
+  $('#cerr').textContent='';user=n.split(' ')[0];go('home');
+};
+$('#bsend').onclick=()=>{
+  const n=$('#fn').value.trim(),a=$('#fa').value,t=$('#fd').value.trim();
+  if(!n||!a||!t){$('#ferr').textContent='Preencha todos os campos marcados com *.';return}
+  $('#ferr').textContent='';
+  ds.unshift({t:t.length>34?t.slice(0,34)+'…':t,a,s:'Em análise'});
+  $('#fn').value='';$('#fa').value='';$('#fd').value='';go('sent');
+};
+const REP=['Entendi. Há quanto tempo isso acontece?','Obrigado por explicar. Já tentou alguma solução?','Vou preparar um passo a passo simples para você.'];
+function enviar(){
+  const v=$('#cin').value.trim();if(!v)return;
+  chat.push(['eu',v]);$('#cin').value='';rChat();
+  setTimeout(()=>{chat.push(['pro',REP[k++%REP.length]]);if($('#chat').classList.contains('on'))rChat()},800);
+}
+$('#bmsg').onclick=enviar;
+$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')enviar()});
+go('welcome');
+</script>
+</body>
+</html>
