@@ -13,7 +13,7 @@ Aplicativo que conecta pequenos comerciantes a profissionais de Administração,
 
 
 
-O protótipo está em [`index.html`](index.html), com 11 telas. O menu à esquerda lista todas e leva direto a qualquer uma; os botões do próprio app também navegam entre elas. Os dados são simulados e não ficam salvos.
+O protótipo está em [`index.html`](index[1].html), com 11 telas. O menu à esquerda lista todas e leva direto a qualquer uma; os botões do próprio app também navegam entre elas. Os dados são simulados e não ficam salvos.
 
 ## 1. Problema
 
