@@ -9,7 +9,7 @@ Aplicativo que conecta pequenos comerciantes a profissionais de Administração,
 
 ## Protótipo navegável
 
-- **Protótipo (HTML interativo):** : chrissousa002.github.io
+- **Protótipo (HTML interativo):** : https://chrissousa002.github.io/Gestao-que-transforma/
 
 
 
