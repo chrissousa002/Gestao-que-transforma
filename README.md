@@ -7,8 +7,6 @@ Aplicativo que conecta pequenos comerciantes a profissionais de Administração,
 
 > Projeto Integrador — Trabalho Final: proposta de sistema, documentação e protótipo navegável (sem implementação em código de produção).
 
-Aluno: Christian Fernando Lira de Sousa
-
 ## Protótipo navegável
 
 - **Protótipo (HTML interativo):** `COLE_AQUI_O_LINK_DO_GITHUB_PAGES`
