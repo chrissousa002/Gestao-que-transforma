@@ -49,10 +49,10 @@ Pequenos negócios dependem de gestão básica para sobreviver, mas raramente t�
 
 | Item | Arquivo |
 |---|---|
-| Requisitos funcionais, não funcionais e funcionalidades | [`requisitos.md`](requisitos.md) |
-| Diagrama Entidade-Relacionamento | [`modelo-dados.png`](modelo-dados.png) / [`modelo-dados.pdf`](modelo-dados.pdf) |
+| Requisitos funcionais, não funcionais e funcionalidades | [`requisitos.md`](requisitos[1].md) |
+| Diagrama Entidade-Relacionamento | [`modelo-dados.png`](modelo-dados[1].png) / [`modelo-dados.pdf`](modelo-dados[1].pdf) |
 | Wireframes das telas | [`wireframes/`](wireframes/) |
-| Protótipo navegável | [`index.html`](index.html) |
+| Protótipo navegável | [`index.html`](index[1].html) |
 
 ## 7. Fluxo de navegação
 
