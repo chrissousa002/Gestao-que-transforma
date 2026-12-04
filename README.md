@@ -9,7 +9,9 @@ Aplicativo que conecta pequenos comerciantes a profissionais de Administração,
 
 ## Protótipo navegável
 
-- **Protótipo (HTML interativo):** `COLE_AQUI_O_LINK_DO_GITHUB_PAGES`
+- **Protótipo (HTML interativo):** : chrissousa002.github.io
+
+
 
 O protótipo está em [`index.html`](index.html), com 11 telas. O menu à esquerda lista todas e leva direto a qualquer uma; os botões do próprio app também navegam entre elas. Os dados são simulados e não ficam salvos.
 
