@@ -37,6 +37,6 @@
 6. Acompanhamento dos desafios.
 
 ## Regras de negócio
-- Todo desafio nasce como **Em análise**.
+- Todo desafio nasce de **um problema que pede solução.**.
 - Um desafio pertence a uma área e, depois da triagem, a no máximo um profissional.
 - As mensagens pertencem a um desafio.
